@@ -3,12 +3,10 @@ region = "us-east-2"
 name = "clusterA-clusterB-peering"
 
 # VPC A (Requester) — format: vpc-xxxxxxxxxxxxxxxxx
-vpc_a_id   = "vpc-xxxxxxxxxxxxxxxxx"
-vpc_a_cidr = "10.0.100.0/16"
+vpc_a_id = "vpc-xxxxxxxxxxxxxxxxx"
 
 # VPC B (Accepter) — format: vpc-xxxxxxxxxxxxxxxxx
-vpc_b_id   = "vpc-xxxxxxxxxxxxxxxxx"
-vpc_b_cidr = "10.0.200.0/16"
+vpc_b_id = "vpc-xxxxxxxxxxxxxxxxx"
 
 tags = {
   Environment = "dev"

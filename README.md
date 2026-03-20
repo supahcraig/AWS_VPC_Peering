@@ -27,11 +27,8 @@ Terraform to create a VPC peering connection between two VPCs in the same AWS ac
    region = "us-east-2"
    name   = "clusterA-clusterB-peering"
 
-   vpc_a_id   = "vpc-xxxxxxxxxxxxxxxxx"   # requester VPC
-   vpc_a_cidr = "10.0.0.0/16"
-
-   vpc_b_id   = "vpc-yyyyyyyyyyyyyyyyy"   # accepter VPC
-   vpc_b_cidr = "10.100.0.0/16"
+   vpc_a_id = "vpc-xxxxxxxxxxxxxxxxx"   # requester VPC
+   vpc_b_id = "vpc-yyyyyyyyyyyyyyyyy"   # accepter VPC
 
    tags = {
      Environment = "production"
@@ -53,9 +50,7 @@ Terraform to create a VPC peering connection between two VPCs in the same AWS ac
 | `region` | AWS region where both VPCs live | `string` | yes |
 | `name` | Name tag applied to all created resources | `string` | yes |
 | `vpc_a_id` | Requester VPC ID | `string` | yes |
-| `vpc_a_cidr` | Requester VPC CIDR block | `string` | yes |
 | `vpc_b_id` | Accepter VPC ID | `string` | yes |
-| `vpc_b_cidr` | Accepter VPC CIDR block | `string` | yes |
 | `tags` | Additional tags to apply to all resources | `map(string)` | no |
 
 ## Outputs
@@ -63,8 +58,8 @@ Terraform to create a VPC peering connection between two VPCs in the same AWS ac
 | Name | Description |
 |------|-------------|
 | `vpc_peering_connection_id` | ID of the VPC peering connection |
-| `vpc_a_route_table_ids` | Route table IDs updated in VPC A |
-| `vpc_b_route_table_ids` | Route table IDs updated in VPC B |
+| `vpc_a` | Object containing `id`, `cidr`, and `route_table_ids` for VPC A |
+| `vpc_b` | Object containing `id`, `cidr`, and `route_table_ids` for VPC B |
 
 ## Project Structure
 

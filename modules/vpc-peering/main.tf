@@ -40,6 +40,16 @@ resource "aws_vpc_peering_connection_options" "options" {
   }
 }
 
+# --- VPC details (CIDR lookup) ---
+
+data "aws_vpc" "vpc_a" {
+  id = var.vpc_a_id
+}
+
+data "aws_vpc" "vpc_b" {
+  id = var.vpc_b_id
+}
+
 # --- Route tables for VPC A ---
 
 data "aws_route_tables" "vpc_a" {
@@ -64,7 +74,7 @@ resource "aws_route" "vpc_a_to_b" {
   for_each = toset(data.aws_route_tables.vpc_a.ids)
 
   route_table_id            = each.value
-  destination_cidr_block    = var.vpc_b_cidr
+  destination_cidr_block    = data.aws_vpc.vpc_b.cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection_accepter.accepter.id
 
   depends_on = [
@@ -78,7 +88,7 @@ resource "aws_route" "vpc_b_to_a" {
   for_each = toset(data.aws_route_tables.vpc_b.ids)
 
   route_table_id            = each.value
-  destination_cidr_block    = var.vpc_a_cidr
+  destination_cidr_block    = data.aws_vpc.vpc_a.cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection_accepter.accepter.id
 
   depends_on = [

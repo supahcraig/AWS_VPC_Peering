@@ -13,18 +13,8 @@ variable "vpc_a_id" {
   type        = string
 }
 
-variable "vpc_a_cidr" {
-  description = "Requester VPC CIDR (example: 10.0.100.0/16)"
-  type        = string
-}
-
 variable "vpc_b_id" {
   description = "Accepter VPC ID (format: vpc-xxxxxxxxxxxxxxxxx)"
-  type        = string
-}
-
-variable "vpc_b_cidr" {
-  description = "Accepter VPC CIDR (example: 10.0.200.0/16)"
   type        = string
 }
 
